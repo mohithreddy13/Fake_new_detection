@@ -1,0 +1,29 @@
+# ── Fake News Detection — dependency list ──────────────────────────────────
+# Tested on: Windows 11, Python 3.12, 24 GB RAM, NVIDIA RTX 3050 (4 GB, optional)
+#
+# Install:
+#   python -m venv .venv
+#   .venv\Scripts\activate
+#   pip install -r requirements.txt
+#
+# PyTorch is installed SEPARATELY because the CUDA build must come from
+# PyTorch's own package index (this is what accelerates Model 4 on the GPU):
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+# CPU-only fallback (no NVIDIA GPU):  pip install torch
+#
+# To reproduce the ORIGINAL environment bit-for-bit, run this inside the
+# original .venv instead of using this file:
+#   pip freeze > requirements_exact.txt
+
+pandas==3.1.1
+numpy>=2.0
+matplotlib>=3.8
+seaborn>=0.13
+wordcloud>=1.9
+scikit-learn>=1.4
+tensorflow>=2.16        # Models 1-3 engine (runs on CPU, by design)
+transformers>=4.40      # Model 4: DistilBERT tokenizer + model
+nltk>=3.8               # English stopwords list
+tqdm>=4.66              # progress bars in the training loop
+pyarrow>=16             # pandas 3.x execution backend
+ipykernel>=6.29         # registers the .venv as a Jupyter kernel
